@@ -3,132 +3,47 @@
 @theme {
   --font-sans: var(--font-barlow), 'Barlow', sans-serif;
   --font-serif: var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
+  
+  /* Primary Colors */
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-900: #166534;
+
+  /* Neutral Colors */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-600: #475569;
+  --color-slate-900: #0f172a;
 }
 
-/* ═════════════════════════════════════════════════════════════════════════════
-   IMMERSIVE PREMIUM DESIGN SYSTEM - Yemisgana Charity
-   Sophisticated, Modern, Elegant, Forward-Thinking
-   ═════════════════════════════════════════════════════════════════════════════ */
-
-:root {
-  /* REFINED COLOR PALETTE - Sophisticated & Contemporary */
-  --color-white: #ffffff;
-  --color-cream: #fafaf8;
-  --color-light-gray: #f3f1f0;
-  --color-gray: #d4cfc8;
-  --color-dark-gray: #6b6460;
-  --color-text-muted: #8b8680;
-  --color-dark: #1a1816;
-
-  /* Primary: Rich Teal */
-  --color-primary: #0d6956;
-  --color-primary-light: #158873;
-  --color-primary-lighter: #1ba894;
-
-  /* Accent: Warm Gold */
-  --color-accent: #d4a574;
-  --color-accent-light: #e8c4a0;
-  --color-accent-dark: #b88d52;
-
-  /* Supporting: Soft Navy */
-  --color-secondary: #2c3e50;
-  --color-secondary-light: #455a64;
-
-  /* Semantic Colors */
-  --color-success: #0d6956;
-  --color-warning: #d4a574;
-  --color-danger: #e74c3c;
-  --color-info: #3498db;
-
-  /* Text Colors */
-  --color-text-primary: #1a1816;
-  --color-text-secondary: #6b6460;
-  --color-text-tertiary: #8b8680;
-  --color-text-light: #a8a298;
-  --color-text-white: #ffffff;
-
-  /* Backgrounds */
-  --color-bg-primary: #fafaf8;
-  --color-bg-secondary: #f5f4f2;
-  --color-bg-tertiary: #f0eded;
-  --color-bg-warm: #f8f6f3;
-  --color-bg-dark: #1a1816;
-
-  /* Gradients - Premium & Immersive */
-  --gradient-primary: linear-gradient(135deg, #0d6956 0%, #158873 100%);
-  --gradient-accent: linear-gradient(135deg, #d4a574 0%, #e8c4a0 100%);
-  --gradient-subtle: linear-gradient(135deg, rgba(13, 105, 86, 0.05) 0%, rgba(212, 165, 116, 0.05) 100%);
-  --gradient-dark: linear-gradient(180deg, #2c3e50 0%, #1a1816 100%);
-
-  /* Shadows - Refined */
-  --shadow-sm: 0 2px 8px rgba(26, 24, 22, 0.06);
-  --shadow-md: 0 8px 24px rgba(13, 105, 86, 0.08);
-  --shadow-lg: 0 16px 40px rgba(13, 105, 86, 0.1);
-  --shadow-xl: 0 24px 56px rgba(13, 105, 86, 0.12);
-  --shadow-elevation: 0 12px 32px rgba(26, 24, 22, 0.12);
-
-  /* Animations */
-  --duration-fast: 0.2s;
-  --duration-base: 0.3s;
-  --duration-slow: 0.5s;
-  --easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --easing-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* Dark Theme */
-[data-theme="dark"] {
-  --color-text-primary: #f5f4f2;
-  --color-text-secondary: #d4cfc8;
-  --color-text-tertiary: #b0aba6;
-  --color-text-light: #8b8680;
-  
-  --color-bg-primary: #0f0e0c;
-  --color-bg-secondary: #1a1816;
-  --color-bg-tertiary: #252220;
-  --color-bg-warm: #1f1d1a;
-  
-  --color-white: #1a1816;
-  --color-cream: #252220;
-  --color-light-gray: #3a3530;
-  
-  --gradient-dark: linear-gradient(180deg, #1a1816 0%, #0f0e0c 100%);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-/* ═════════════════════════════════════════════════════════════════════════════
-   BASE STYLES
-   ═════════════════════════════════════════════════════════════════════════════ */
-
+/* Base Styles */
 @layer base {
   html {
     @apply scroll-smooth;
   }
 
   body {
-    @apply font-sans bg-color-bg-primary text-color-text-primary;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--color-text-primary);
-    background-color: var(--color-bg-primary);
+    @apply font-sans bg-white text-slate-900;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif font-bold leading-tight;
-    color: var(--color-text-primary);
   }
 
   h1 {
-    font-size: clamp(2.5rem, 8vw, 4rem);
-    line-height: 1.1;
+    @apply text-4xl md:text-5xl lg:text-6xl;
   }
 
   h2 {
-    font-size: clamp(1.875rem, 5vw, 3rem);
-    line-height: 1.2;
+    @apply text-3xl md:text-4xl lg:text-5xl;
   }
 
   h3 {
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    @apply text-2xl md:text-3xl;
   }
 
   a {
@@ -140,10 +55,7 @@
   }
 }
 
-/* ═════════════════════════════════════════════════════════════════════════════
-   UTILITY CLASSES
-   ═════════════════════════════════════════════════════════════════════════════ */
-
+/* Component Styles */
 @layer components {
   .section {
     @apply py-16 md:py-24 lg:py-32 px-4 md:px-8;
@@ -154,61 +66,27 @@
   }
 
   .btn-primary {
-    @apply px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-white transition-all duration-300;
-    background: var(--color-primary);
-  }
-
-  .btn-primary:hover {
-    background: var(--color-primary-light);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    @apply px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold text-white bg-green-600 hover:bg-green-700 shadow-lg hover:shadow-xl hover:translate-y-[-2px];
   }
 
   .btn-secondary {
-    @apply px-6 md:px-8 py-3 md:py-4 rounded-full font-semibold text-color-text-primary border-2 transition-all duration-300;
-    border-color: var(--color-primary);
-    background: transparent;
-  }
-
-  .btn-secondary:hover {
-    background: var(--color-bg-tertiary);
-    transform: translateY(-2px);
+    @apply px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 hover:translate-y-[-2px];
   }
 
   .card {
-    @apply rounded-2xl p-6 md:p-8 bg-white border border-color-light-gray transition-all duration-300;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-accent);
+    @apply rounded-2xl p-6 md:p-8 bg-white border border-slate-200 shadow-md hover:shadow-lg hover:translate-y-[-4px] transition-all duration-300;
   }
 
   .badge {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
-    background: var(--color-bg-tertiary);
-    color: var(--color-primary);
-  }
-
-  .badge-accent {
-    background: rgba(212, 165, 116, 0.1);
-    color: var(--color-accent-dark);
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-green-100 text-green-900;
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    @apply bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent;
   }
 }
 
-/* ═════════════════════════════════════════════════════════════════════════════
-   ANIMATIONS
-   ═════════════════════════════════════════════════════════════════════════════ */
-
+/* Animations */
 @layer utilities {
   @keyframes float {
     0%, 100% {
@@ -259,31 +137,28 @@
   }
 
   .animate-slide-in-left {
-    animation: slide-in-left 0.6s var(--easing-smooth);
+    animation: slide-in-left 0.6s ease-out;
   }
 
   .animate-slide-in-right {
-    animation: slide-in-right 0.6s var(--easing-smooth);
+    animation: slide-in-right 0.6s ease-out;
   }
 }
 
-/* ═════════════════════════════════════════════════════════════════════════════
-   SCROLLBAR STYLING
-   ═════════════════════════════════════════════════════════════════════════════ */
-
+/* Scrollbar Styling */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
+  background: #22c55e;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-light);
+  background: #16a34a;
 }

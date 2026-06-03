@@ -2,17 +2,15 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { Mail, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 
 const footerLinks = {
   Company: [
     { label: 'About', href: '#about' },
     { label: 'Impact', href: '#impact' },
-    { label: 'Team', href: '#team' },
-    { label: 'Careers', href: '#careers' },
+    { label: 'Blog', href: '#blog' },
   ],
   Resources: [
-    { label: 'Blog', href: '#blog' },
     { label: 'Reports', href: '#reports' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
@@ -20,7 +18,6 @@ const footerLinks = {
   Legal: [
     { label: 'Privacy', href: '#privacy' },
     { label: 'Terms', href: '#terms' },
-    { label: '501(c)(3)', href: '#nonprofit' },
     { label: 'Transparency', href: '#transparency' },
   ],
 };
@@ -34,154 +31,109 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-text-primary via-blue-900 to-text-primary text-white relative overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-400 to-blue-400 opacity-10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-400 to-emerald-400 opacity-10 blur-3xl pointer-events-none" />
+    <footer className="bg-color-dark text-color-text-white relative overflow-hidden">
+      <div className="section-container py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-16 pb-16 border-b" style={{ borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+          {/* Brand */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="col-span-1 md:col-span-1"
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center"
+                style={{
+                  background: 'linear-gradient(135deg, var(--color-accent), var(--color-accent-light))',
+                }}
+              >
+                <Image
+                  src="/images/logo.png"
+                  alt="Yemisgana"
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="text-lg font-bold">Yemisgana</h3>
+            </div>
+            <p className="text-sm opacity-70">Building schools and futures in Ethiopia</p>
+            <div className="flex gap-3 mt-4">
+              {socialLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <motion.a
+                    key={link.label}
+                    href={link.href}
+                    className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+                    whileHover={{ scale: 1.1 }}
+                    aria-label={link.label}
+                  >
+                    <Icon size={18} />
+                  </motion.a>
+                );
+              })}
+            </div>
+          </motion.div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Main Footer Content */}
-        <div className="py-16 md:py-20 border-b border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12">
-
-            {/* Brand Section */}
+          {/* Footer Links */}
+          {Object.entries(footerLinks).map(([category, links]) => (
             <motion.div
+              key={category}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="lg:col-span-2"
             >
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center">
-                  <Image
-                    src="/images/logo.png"
-                    alt="Yemisgana"
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover rounded"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white tracking-wider">YEMISGANA</p>
-                  <p className="text-xs text-emerald-300">Education</p>
-                </div>
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed mt-4 max-w-xs">
-                Building safe, modern schools in Ethiopia&apos;s Gurage Zone. Every school we build transforms lives and communities.
-              </p>
-
-              {/* Contact Info */}
-              <div className="mt-8 space-y-3">
-                <motion.a
-                  href="mailto:info@yemisgana.org"
-                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
-                  whileHover={{ x: 4 }}
-                >
-                  <Mail size={16} className="flex-shrink-0" />
-                  info@yemisgana.org
-                </motion.a>
-                <motion.a
-                  href="tel:+251911223344"
-                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
-                  whileHover={{ x: 4 }}
-                >
-                  <Phone size={16} className="flex-shrink-0" />
-                  +251 (0)9 1122 3344
-                </motion.a>
-                <motion.a
-                  href="#"
-                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
-                  whileHover={{ x: 4 }}
-                >
-                  <MapPin size={16} className="flex-shrink-0" />
-                  Addis Ababa, Ethiopia
-                </motion.a>
-              </div>
+              <h4 className="font-semibold mb-4">{category}</h4>
+              <ul className="space-y-2">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm opacity-70 hover:opacity-100 transition-opacity"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
+          ))}
 
-            {/* Link Columns */}
-            {Object.entries(footerLinks).map((column, colIdx) => (
-              <motion.div
-                key={column[0]}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: colIdx * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <h4 className="text-xs font-bold text-white mb-4 uppercase tracking-widest">
-                  {column[0]}
-                </h4>
-                <ul className="space-y-2.5">
-                  {column[1].map((link, idx) => (
-                    <li key={link.label}>
-                      <motion.a
-                        href={link.href}
-                        className="text-sm text-white/70 hover:text-emerald-300 transition-colors"
-                        whileHover={{ x: 4 }}
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{
-                          delay: colIdx * 0.1 + idx * 0.05,
-                          duration: 0.4,
-                        }}
-                        viewport={{ once: true }}
-                      >
-                        {link.label}
-                      </motion.a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
+          {/* Contact */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h4 className="font-semibold mb-4">Contact</h4>
+            <div className="space-y-3 text-sm">
+              <a href="mailto:info@yemisgana.org" className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
+                <Mail size={16} />
+                <span>info@yemisgana.org</span>
+              </a>
+              <div className="flex items-start gap-2 opacity-70">
+                <MapPin size={16} className="mt-0.5 flex-shrink-0" />
+                <span>Gurage Zone, Ethiopia</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Copyright */}
-          <motion.p
-            className="text-xs text-white/60"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            &copy; {new Date().getFullYear()} Yemisgana. All rights reserved.
-          </motion.p>
-
-          {/* Social Links */}
-          <motion.div
-            className="flex items-center gap-3"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            {socialLinks.map((social, idx) => {
-              const Icon = social.icon;
-              return (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/70 hover:bg-gradient-to-br hover:from-emerald-500 hover:to-emerald-600 hover:text-white transition-all"
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: idx * 0.08,
-                    duration: 0.4,
-                  }}
-                  viewport={{ once: true }}
-                >
-                  <Icon size={16} />
-                </motion.a>
-              );
-            })}
-          </motion.div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="flex flex-col md:flex-row items-center justify-between text-sm opacity-70"
+        >
+          <p>&copy; 2024 Yemisgana Charity Organization. All rights reserved.</p>
+          <p>Transforming education, one school at a time.</p>
+        </motion.div>
       </div>
     </footer>
   );

@@ -9,7 +9,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.12,
       delayChildren: 0.2,
     },
   },
@@ -20,7 +20,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.6 },
   },
 };
 
@@ -29,24 +29,16 @@ const imageVariants = {
   visible: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 },
+    transition: { duration: 0.8, delay: 0.3 },
   },
 };
 
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden pt-24 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-color-bg-primary via-color-bg-primary to-color-bg-secondary">
+    <section className="relative w-full overflow-hidden pt-24 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-slate-50 to-white">
       {/* Decorative elements */}
-      <div className="absolute top-20 right-0 w-96 h-96 rounded-full blur-3xl opacity-5 pointer-events-none"
-        style={{
-          background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
-        }}
-      />
-      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-5 pointer-events-none"
-        style={{
-          background: 'linear-gradient(135deg, var(--color-accent), var(--color-primary))',
-        }}
-      />
+      <div className="absolute top-20 right-0 w-96 h-96 rounded-full blur-3xl opacity-5 bg-gradient-to-br from-green-500 to-emerald-500 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-5 bg-gradient-to-br from-emerald-500 to-green-500 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -59,15 +51,15 @@ export function Hero() {
           >
             {/* Badge */}
             <motion.div variants={itemVariants}>
-              <div className="badge badge-accent inline-flex">
-                <Sparkles size={18} />
+              <div className="badge inline-flex">
+                <Sparkles size={18} className="text-green-600" />
                 <span>Transforming Education Across Ethiopia</span>
               </div>
             </motion.div>
 
             {/* Heading */}
             <motion.div variants={itemVariants}>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-slate-900">
                 Building <span className="text-gradient">Schools</span>,
                 <br />
                 Unlocking <span className="text-gradient">Futures</span>
@@ -75,7 +67,7 @@ export function Hero() {
             </motion.div>
 
             {/* Description */}
-            <motion.p variants={itemVariants} className="text-lg md:text-xl text-color-text-secondary max-w-2xl leading-relaxed">
+            <motion.p variants={itemVariants} className="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
               We construct safe, modern educational facilities across Ethiopia's Gurage Zone. 25+ schools built, 7,000+ students reached, entire communities transformed through access to quality education.
             </motion.p>
 
@@ -91,44 +83,43 @@ export function Hero() {
             </motion.div>
 
             {/* Stats */}
-            <motion.div variants={itemVariants} className="flex gap-8 pt-8 border-t border-color-light-gray">
+            <motion.div variants={itemVariants} className="flex gap-8 pt-8 border-t border-slate-200">
               {[
                 { number: '25+', label: 'Schools Built' },
                 { number: '7k+', label: 'Students Reached' },
                 { number: '500+', label: 'Teachers Trained' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-2xl md:text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>
-                    {stat.number}
-                  </p>
-                  <p className="text-sm text-color-text-secondary mt-1">{stat.label}</p>
+                  <p className="text-2xl font-bold text-green-600">{stat.number}</p>
+                  <p className="text-sm text-slate-600 mt-1">{stat.label}</p>
                 </div>
               ))}
             </motion.div>
           </motion.div>
 
           {/* Image */}
-          <motion.div variants={imageVariants} className="relative h-96 md:h-full min-h-[500px]">
-            <div className="relative h-full rounded-3xl overflow-hidden group">
-              <Image
-                src="/images/hero-bg.png"
-                alt="School building in Ethiopia"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-color-dark/20 via-transparent to-transparent" />
-              
-              {/* Overlay card */}
-              <motion.div
-                className="absolute bottom-6 left-6 right-6 backdrop-blur-sm rounded-2xl px-6 py-4 bg-white/90"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-              >
-                <p className="font-semibold text-color-text-primary">Our Mission</p>
-                <p className="text-sm text-color-text-secondary mt-1">Every school changes a community forever</p>
-              </motion.div>
-            </div>
+          <motion.div
+            variants={imageVariants}
+            className="relative h-96 md:h-full lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <Image
+              src="/images/hero-bg.png"
+              alt="School building in Ethiopia"
+              fill
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent" />
+
+            {/* Floating card */}
+            <motion.div
+              className="absolute bottom-6 left-6 bg-white rounded-2xl px-6 py-4 shadow-xl"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <p className="text-sm font-semibold text-slate-900">Our Impact</p>
+              <p className="text-xs text-slate-600 mt-1">Changing lives, one school at a time</p>
+            </motion.div>
           </motion.div>
         </div>
       </div>

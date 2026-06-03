@@ -6,39 +6,33 @@ import { Building, Users, Heart, Lightbulb, BookOpen, Globe } from 'lucide-react
 const services = [
   {
     icon: Building,
-    title: 'School Infrastructure',
-    description: 'Constructing modern, safe, and sustainable educational facilities with electricity, water, and sanitation systems.',
-    color: 'from-blue-500 to-cyan-500',
+    title: 'Infrastructure',
+    description: 'Constructing modern, safe schools with electricity, water & sanitation.'
   },
   {
     icon: BookOpen,
-    title: 'Educational Resources',
-    description: 'Providing textbooks, learning materials, technology, and equipment to enhance the teaching and learning experience.',
-    color: 'from-emerald-500 to-teal-500',
+    title: 'Learning Materials',
+    description: 'Providing quality textbooks, resources & technology access.'
   },
   {
     icon: Users,
     title: 'Teacher Training',
-    description: 'Offering professional development programs to empower educators with modern pedagogical methods and skills.',
-    color: 'from-gold to-orange-500',
-  },
-  {
-    icon: Heart,
-    title: 'Wellness Programs',
-    description: 'Supporting student health, nutrition, and mental wellness through comprehensive school health initiatives.',
-    color: 'from-coral to-red-500',
+    description: 'Equipping educators with skills for effective education.'
   },
   {
     icon: Lightbulb,
     title: 'Skills Development',
-    description: 'Teaching practical skills, technology, and entrepreneurship to prepare students for the modern economy.',
-    color: 'from-purple-500 to-pink-500',
+    description: 'Teaching practical skills for modern economic opportunities.'
+  },
+  {
+    icon: Heart,
+    title: 'Wellness Programs',
+    description: 'Supporting student health, nutrition & mental wellness.'
   },
   {
     icon: Globe,
     title: 'Community Engagement',
-    description: 'Building partnerships with local communities to ensure sustainable, locally-driven educational transformation.',
-    color: 'from-indigo-500 to-blue-500',
+    description: 'Building partnerships for sustainable transformation.'
   },
 ];
 
@@ -57,74 +51,44 @@ const itemVariants = {
 
 export function WhatWeDo() {
   return (
-    <section id="what-we-do" className="section bg-gradient-to-br from-white via-emerald-50/30 to-blue-50/30 relative overflow-hidden">
-      {/* Animated background gradients */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Header */}
+    <section id="what-we-do" className="section bg-slate-50">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-16 md:mb-24 max-w-3xl mx-auto"
+          viewport={{ once: true }}
+          className="mb-20 text-center"
         >
-          <motion.div className="flex items-center justify-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm border border-emerald-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              What We Do
-            </span>
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
-            Comprehensive <span className="text-emerald-600">Solutions</span>
+          <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-slate-900">
+            What <span className="text-gradient">We Do</span>
           </h2>
-          <p className="text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
-            Comprehensive educational solutions that transform communities through infrastructure, resources, training, and sustainable impact.
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            Our holistic approach to educational transformation includes infrastructure, training, resources, and community engagement.
           </p>
         </motion.div>
 
-        {/* Services Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {services.map((service, idx) => {
+          {services.map((service) => {
             const Icon = service.icon;
             return (
               <motion.div
                 key={service.title}
                 variants={itemVariants}
-                className="group relative"
+                whileHover={{ y: -4 }}
+                className="group card hover:border-green-500 hover:shadow-xl"
               >
-                {/* Card with gradient background */}
-                <div className="relative bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-8 border border-blue-100/50 hover:border-emerald-400/50 transition-all duration-300 h-full flex flex-col overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 hover:scale-105">
-                  {/* Gradient top bar */}
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-blue-600" />
-
-                  {/* Icon - Modern gradient background */}
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-100 to-blue-100 p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center shadow-md">
-                    <Icon size={28} className="text-emerald-600 w-full h-full" />
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-lg font-bold text-text-primary mb-3 relative z-10">
-                    {service.title}
-                  </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed relative z-10 flex-grow">
-                    {service.description}
-                  </p>
-
-                  {/* Arrow */}
-                  <div className="mt-6 flex items-center gap-2 text-emerald-600 font-semibold text-sm relative z-10 group-hover:gap-3 transition-all">
-                    <span>Learn more</span>
-                    <span className="transition-transform group-hover:translate-x-2">→</span>
-                  </div>
+                <div className="w-12 h-12 rounded-lg bg-green-100 p-2 mb-4 group-hover:scale-110 transition-transform flex items-center justify-center">
+                  <Icon size={24} className="text-green-600" />
                 </div>
+                <h3 className="text-lg font-semibold text-slate-900 mb-3">{service.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{service.description}</p>
               </motion.div>
             );
           })}

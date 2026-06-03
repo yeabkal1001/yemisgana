@@ -20,7 +20,6 @@ export function Nav() {
   const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    // Check for saved theme preference
     const savedTheme = localStorage.getItem("theme");
     const isDark = savedTheme === "dark";
     setDarkMode(isDark);
@@ -72,13 +71,14 @@ export function Nav() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-xl ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 shadow-xl border-b border-blue-100/40"
+            ? "bg-white/80 backdrop-blur-md shadow-md"
             : "bg-transparent"
         }`}
+        style={scrolled ? { borderBottom: '1px solid var(--color-light-gray)' } : {}}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
           {/* Logo */}
           <motion.a
             href="#"
@@ -86,7 +86,11 @@ export function Nav() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <div className="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br from-emerald-600 to-blue-600 flex items-center justify-center shadow-lg">
+            <div className="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center shadow-md"
+              style={{
+                background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
+              }}
+            >
               <Image
                 src="/images/logo.png"
                 alt="Yemisgana"
@@ -97,13 +101,13 @@ export function Nav() {
               />
             </div>
             <div className="hidden sm:block">
-              <p className="text-xs font-bold text-text-primary leading-tight tracking-widest">YEMISGANA</p>
-              <p className="text-xs text-accent">Initiative</p>
+              <p className="text-xs font-bold leading-tight tracking-widest" style={{ color: 'var(--color-text-primary)' }}>YEMISGANA</p>
+              <p className="text-xs" style={{ color: 'var(--color-accent-dark)' }}>Initiative</p>
             </div>
           </motion.a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link, idx) => {
               const isActive = activeSection === link.href;
               return (
@@ -113,15 +117,19 @@ export function Nav() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.05, duration: 0.3 }}
-                  className={`text-xs font-semibold uppercase letter-spacing transition-colors duration-200 relative ${
-                    isActive
-                      ? "text-emerald-600"
-                      : "text-text-secondary hover:text-text-primary"
-                  }`}
+                  className="text-xs font-semibold uppercase tracking-wider transition-colors duration-200 relative"
+                  style={{
+                    color: isActive ? 'var(--color-primary)' : 'var(--color-text-secondary)',
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-primary)'}
+                  onMouseLeave={(e) => e.currentTarget.style.color = isActive ? 'var(--color-primary)' : 'var(--color-text-secondary)'}
                 >
                   {link.label}
                   <motion.div
-                    className="absolute bottom-[-8px] left-0 h-1 bg-gradient-to-r from-emerald-600 to-blue-600 rounded-full"
+                    className="absolute bottom-[-8px] left-0 h-1 rounded-full"
+                    style={{
+                      background: 'linear-gradient(90deg, var(--color-primary), var(--color-accent))',
+                    }}
                     initial={{ width: 0 }}
                     animate={{ width: isActive ? "100%" : "0%" }}
                     transition={{ duration: 0.3 }}
@@ -133,19 +141,13 @@ export function Nav() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-            <motion.a
-              href="#get-involved"
-              className="hidden sm:block px-5 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 text-white text-xs font-semibold hover:shadow-lg hover:shadow-emerald-500/30 transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Get Involved
-            </motion.a>
-
-            {/* Theme Toggle */}
             <motion.button
               onClick={toggleTheme}
-              className="p-2 rounded-md hover:bg-light-gray text-text-primary transition-colors"
+              className="p-2 rounded-lg transition-colors"
+              style={{
+                backgroundColor: scrolled ? 'var(--color-light-gray)' : 'transparent',
+                color: 'var(--color-text-primary)',
+              }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Toggle theme"
@@ -155,7 +157,11 @@ export function Nav() {
 
             <motion.button
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden p-2 rounded-md hover:bg-light-gray text-text-primary transition-colors"
+              className="lg:hidden p-2 rounded-lg transition-colors"
+              style={{
+                backgroundColor: scrolled ? 'var(--color-light-gray)' : 'transparent',
+                color: 'var(--color-text-primary)',
+              }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Open menu"
@@ -174,12 +180,22 @@ export function Nav() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 400 }}
             transition={{ type: "spring", damping: 25, stiffness: 120 }}
-            className="fixed inset-y-0 right-0 w-full max-w-sm z-50 bg-white/95 backdrop-blur-xl shadow-2xl"
+            className="fixed inset-y-0 right-0 w-full max-w-sm z-50 shadow-2xl"
+            style={{
+              background: 'rgba(255, 255, 255, 0.95)',
+              backdropFilter: 'blur(10px)',
+            }}
           >
             {/* Menu Header */}
-            <div className="p-5 border-b border-beige flex items-center justify-between">
+            <div className="p-5 flex items-center justify-between"
+              style={{ borderBottom: '1px solid var(--color-light-gray)' }}
+            >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center"
+                  style={{
+                    background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
+                  }}
+                >
                   <Image
                     src="/images/logo.png"
                     alt="Yemisgana"
@@ -189,23 +205,24 @@ export function Nav() {
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-primary">YEMISGANA</p>
-                  <p className="text-xs text-taupe">Education</p>
+                  <p className="text-xs font-semibold leading-tight" style={{ color: 'var(--color-primary)' }}>YEMISGANA</p>
+                  <p className="text-xs" style={{ color: 'var(--color-accent-dark)' }}>Education</p>
                 </div>
               </div>
               <motion.button
                 onClick={() => setMenuOpen(false)}
-                className="p-2 rounded-md hover:bg-beige"
+                className="p-2 rounded-lg transition-colors"
+                style={{ backgroundColor: 'var(--color-light-gray)' }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <X size={20} className="text-primary" />
+                <X size={20} style={{ color: 'var(--color-primary)' }} />
               </motion.button>
             </div>
 
             {/* Menu Links */}
             <nav className="px-4 py-6 space-y-1">
-              {[...navLinks, { label: "Support Us", href: "#get-involved" }].map((link, idx) => (
+              {[...navLinks, { label: "Get Involved", href: "#get-involved" }].map((link, idx) => (
                 <motion.a
                   key={link.label}
                   href={link.href}
@@ -213,25 +230,21 @@ export function Nav() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.06, type: "spring", damping: 20 }}
-                  className="block px-4 py-3 rounded-lg text-sm font-medium text-text-secondary hover:bg-blue-50 hover:text-emerald-600 transition-colors uppercase"
+                  className="block px-4 py-3 rounded-lg text-sm font-medium transition-colors uppercase"
+                  style={{ color: 'var(--color-text-secondary)' }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = 'var(--color-bg-secondary)';
+                    e.currentTarget.style.color = 'var(--color-primary)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = 'var(--color-text-secondary)';
+                  }}
                 >
                   {link.label}
                 </motion.a>
               ))}
             </nav>
-
-            {/* Mobile CTA */}
-            <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-blue-100/40 bg-white/50 backdrop-blur-xl">
-              <motion.a
-                href="#get-involved"
-                onClick={() => setMenuOpen(false)}
-                className="w-full flex items-center justify-center px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg text-xs"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Get Involved
-              </motion.a>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
