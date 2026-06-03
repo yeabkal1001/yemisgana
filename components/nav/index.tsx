@@ -1,38 +1,22 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Menu, Moon, Sun } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, Heart } from "lucide-react";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "What We Do", href: "#what-we-do" },
+  { label: "Our story", href: "#about" },
+  { label: "What we do", href: "#what-we-do" },
   { label: "Approach", href: "#approach" },
   { label: "Goals", href: "#goals" },
   { label: "Impact", href: "#impact" },
 ];
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [darkMode, setDarkMode] = useState(false);
-
-  useEffect(() => {
-    // Check for saved theme preference
-    const savedTheme = localStorage.getItem("theme");
-    const isDark = savedTheme === "dark";
-    setDarkMode(isDark);
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-  }, []);
-
-  const toggleTheme = () => {
-    const newDarkMode = !darkMode;
-    setDarkMode(newDarkMode);
-    document.documentElement.setAttribute("data-theme", newDarkMode ? "dark" : "light");
-    localStorage.setItem("theme", newDarkMode ? "dark" : "light");
-  };
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -61,183 +45,175 @@ export function Nav() {
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const triggerDonate = () => {
+    window.dispatchEvent(new Event("open-donate-modal"));
+    setMenuOpen(false);
+  };
 
   return (
     <>
+      {/* Full-width Transparent Centered Navbar */}
       <motion.nav
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
           scrolled
-            ? "bg-white shadow-md border-b border-light-gray"
-            : "bg-transparent"
+            ? "bg-[#FAF7F2]/80 backdrop-blur-md border-b border-[#163327]/5 py-3.5 shadow-sm"
+            : "bg-transparent py-5"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            className="flex items-center gap-2.5 group flex-shrink-0"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <div className="w-9 h-9 rounded-md overflow-hidden bg-accent flex items-center justify-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Logo & Brand Name (Left) */}
+          <a href="#" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 flex items-center justify-center">
               <Image
                 src="/images/logo.png"
-                alt="Yemisgana"
-                width={40}
-                height={40}
-                className="w-full h-full object-cover"
+                alt="Yemisgana Logo"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
                 priority
               />
             </div>
-            <div className="hidden sm:block">
-              <p className="text-xs font-bold text-text-primary leading-tight tracking-widest">YEMISGANA</p>
-              <p className="text-xs text-accent">Initiative</p>
+            <div className="flex flex-col">
+              <span className={`text-xs font-black uppercase tracking-wider leading-none transition-colors ${
+                scrolled ? "text-[#163327]" : "text-white sm:text-[#163327] md:text-white"
+              }`}>
+                Yemisgana
+              </span>
+              <span className="text-[8px] font-bold text-[#B56C4D] tracking-widest uppercase mt-0.5">
+                Charity Org
+              </span>
             </div>
-          </motion.a>
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link, idx) => {
+          {/* Centered Navigation Links (Center) */}
+          <div className="hidden sm:flex items-center gap-6 md:gap-8 lg:gap-10 select-none">
+            {navLinks.map((link) => {
               const isActive = activeSection === link.href;
+              const linkColor = scrolled 
+                ? (isActive ? "#163327" : "rgba(22, 51, 39, 0.6)")
+                : (isActive ? "#FAF7F2" : "rgba(250, 247, 242, 0.6)");
               return (
-                <motion.a
+                <a
                   key={link.label}
                   href={link.href}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.05, duration: 0.3 }}
-                  className={`text-xs font-medium uppercase letter-spacing transition-colors duration-200 relative ${
-                    isActive
-                      ? "text-accent"
-                      : "text-text-tertiary hover:text-text-primary"
-                  }`}
+                  className="text-[10px] md:text-xs tracking-widest uppercase font-bold transition-colors relative py-1"
+                  style={{ color: linkColor }}
                 >
                   {link.label}
-                  <motion.div
-                    className="absolute bottom-[-8px] left-0 h-0.5 bg-accent"
-                    initial={{ width: 0 }}
-                    animate={{ width: isActive ? "100%" : "0%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.a>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navActiveLine"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#CFA151] rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </a>
               );
             })}
           </div>
 
-          {/* Right Actions */}
+          {/* Action Button & Mobile Trigger (Right) */}
           <div className="flex items-center gap-3">
-            <motion.a
-              href="#get-involved"
-              className="hidden sm:block btn btn-primary text-xs"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
+              onClick={triggerDonate}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#CFA151] hover:bg-[#163327] hover:text-[#FAF7F2] text-black font-semibold text-[10px] md:text-xs tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-sm hover:scale-105"
             >
-              Contact Us
-            </motion.a>
+              <Heart size={12} className="fill-current" />
+              <span>Donate</span>
+            </button>
 
-            {/* Theme Toggle */}
-            <motion.button
-              onClick={toggleTheme}
-              className="p-2 rounded-md hover:bg-light-gray text-text-primary transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Toggle theme"
-            >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </motion.button>
-
-            <motion.button
+            <button
               onClick={() => setMenuOpen(true)}
-              className="lg:hidden p-2 rounded-md hover:bg-light-gray text-text-primary transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Open menu"
+              className={`sm:hidden p-1 cursor-pointer transition-colors ${
+                scrolled ? "text-[#163327]" : "text-white"
+              }`}
             >
-              <Menu size={20} />
-            </motion.button>
+              <Menu size={18} />
+            </button>
           </div>
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: 400 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 400 }}
-            transition={{ type: "spring", damping: 25, stiffness: 120 }}
-            className="fixed inset-y-0 right-0 w-full max-w-sm z-50 bg-white shadow-lg"
-          >
-            {/* Menu Header */}
-            <div className="p-5 border-b border-beige flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-                  <Image
-                    src="/images/logo.png"
-                    alt="Yemisgana"
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-cover rounded"
-                  />
+          <div className="fixed inset-0 z-50 sm:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+              className="absolute inset-0 bg-black/85 backdrop-blur-md"
+            />
+
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="absolute inset-y-0 right-0 w-full max-w-xs bg-[#FAF7F2] p-6 flex flex-col justify-between border-l border-[#163327]/10 shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-6 border-b border-[#163327]/5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 flex items-center justify-center">
+                      <Image
+                        src="/images/logo.png"
+                        alt="Logo"
+                        width={28}
+                        height={28}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <span className="text-xs font-black uppercase tracking-widest text-[#163327]">
+                      Yemisgana
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setMenuOpen(false)}
+                    className="p-1 text-[#163327]/80 hover:text-[#163327]"
+                  >
+                    <X size={18} />
+                  </button>
                 </div>
-                <div>
-                  <p className="text-xs font-semibold text-primary">YEMISGANA</p>
-                  <p className="text-xs text-taupe">Education</p>
-                </div>
+
+                <nav className="flex flex-col gap-4 mt-8">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="text-xs tracking-widest uppercase font-bold text-[#163327]/60 hover:text-[#163327] transition-colors py-2"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
               </div>
-              <motion.button
-                onClick={() => setMenuOpen(false)}
-                className="p-2 rounded-md hover:bg-beige"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <X size={20} className="text-primary" />
-              </motion.button>
-            </div>
 
-            {/* Menu Links */}
-            <nav className="px-4 py-6 space-y-1">
-              {[...navLinks, { label: "Support Us", href: "#get-involved" }].map((link, idx) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.06, type: "spring", damping: 20 }}
-                  className="block px-4 py-3 rounded-md text-sm font-medium text-taupe hover:bg-beige hover:text-primary transition-colors uppercase"
+              <div className="pt-6 border-t border-[#163327]/5">
+                <button
+                  onClick={triggerDonate}
+                  className="w-full py-3.5 rounded-full bg-[#163327] text-[#FAF7F2] font-bold uppercase text-xs tracking-widest shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  {link.label}
-                </motion.a>
-              ))}
-            </nav>
-
-            {/* Mobile CTA */}
-            <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-beige bg-white">
-              <motion.a
-                href="#get-involved"
-                onClick={() => setMenuOpen(false)}
-                className="btn btn-primary w-full flex items-center justify-center text-xs"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Support Us
-              </motion.a>
-            </div>
-          </motion.div>
+                  <Heart size={14} className="fill-current" />
+                  <span>Donate Now</span>
+                </button>
+              </div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
-
-      {/* Navigation Spacing */}
-      <div className="h-16" />
     </>
   );
 }

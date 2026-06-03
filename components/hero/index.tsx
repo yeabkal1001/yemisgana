@@ -1,151 +1,90 @@
 "use client";
 
-import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { ArrowRight, Zap } from 'lucide-react';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8 },
-  },
-};
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { WordsPullUp } from "@/components/ui/words-pull-up";
 
 export function Hero() {
+  const triggerDonate = () => {
+    window.dispatchEvent(new Event("open-donate-modal"));
+  };
+
+  const itemEase = [0.16, 1, 0.3, 1] as [number, number, number, number];
+
   return (
-    <section className="relative w-full overflow-hidden pt-20 pb-16 md:pt-24 md:pb-20 bg-white">
-      {/* Warm textured background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 2px,
-            rgba(139, 125, 115, 0.02) 2px,
-            rgba(139, 125, 115, 0.02) 4px
-          )`,
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-col gap-8"
-          >
-            {/* Bright Green Badge */}
-            <motion.div variants={itemVariants} className="inline-flex w-fit">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-primary font-bold text-sm">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                Transforming Education
-              </div>
-            </motion.div>
-
-            {/* Main Headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight text-text-primary"
-            >
-              Your{" "}
-              <span className="text-accent">Trusted</span>
-              <br />
-              Education Partner
-            </motion.h1>
-
-            {/* Subheadline */}
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-text-secondary max-w-lg leading-relaxed"
-            >
-              Building safe, modern schools across Ethiopia&apos;s Gurage Zone and unlocking limitless potential in thousands of young lives.
-            </motion.p>
-
-            {/* Green CTA Button */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-3 pt-4"
-            >
-              <motion.a
-                href="#get-involved"
-                className="btn btn-primary btn-lg inline-flex items-center gap-2"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Free Consultation
-                <ArrowRight size={18} />
-              </motion.a>
-            </motion.div>
-
-            {/* Category Tags */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap gap-3 pt-4"
-            >
-              {["EDUCATION", "IMPACT", "COMMUNITY"].map((tag) => (
-                <div
-                  key={tag}
-                  className="px-4 py-2 rounded-full bg-light-gray text-text-primary text-xs font-semibold"
-                >
-                  {tag}
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right - Large Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-96 md:h-96 lg:h-[500px]"
-          >
-            <div className="relative h-full rounded-3xl overflow-hidden shadow-lg group">
-              <Image
-                src="/images/hero-bg.png"
-                alt="School building in Ethiopia"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-overlay" />
-
-              {/* Lime Green Accent Circle */}
-              <motion.div
-                className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-accent opacity-80"
-                animate={{ scale: [1, 1.08, 1] }}
-                transition={{ duration: 4, repeat: Infinity }}
-              />
-
-              {/* White Info Badge */}
-              <motion.div
-                className="absolute bottom-6 left-6 bg-white rounded-2xl px-5 py-4 shadow-lg"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity }}
-              >
-                <p className="text-sm font-bold text-text-primary">Education</p>
-                <p className="text-xs text-text-tertiary">In Ethiopia</p>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
+    <section className="relative w-full h-screen bg-[#FAF7F2] overflow-hidden flex items-center justify-center">
+      {/* Background Image */}
+      <div className="absolute inset-0 w-full h-full z-0">
+        <Image
+          src="/images/hero-children.jpg"
+          alt="Children in the Gurage Zone, Ethiopia"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        {/* Soft elegant warm gradient overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/60 z-10" />
       </div>
+
+      {/* Noise Overlay */}
+      <div className="noise-overlay opacity-[0.12] mix-blend-overlay pointer-events-none z-10" />
+
+      {/* Centered Hero Content */}
+      <div className="relative z-20 w-full max-w-5xl px-6 flex flex-col items-center justify-center text-center gap-6 sm:gap-8 mt-12">
+        {/* Title */}
+        <div className="select-none flex justify-center items-center">
+          <h1 className="font-sans font-medium text-[16vw] sm:text-[14vw] md:text-[12vw] lg:text-[10vw] xl:text-[9vw] leading-none tracking-[-0.07em] text-[#FAF7F2]">
+            <WordsPullUp text="Yemisgana" showAsterisk={true} />
+          </h1>
+        </div>
+
+        {/* Cinematic Subtitle */}
+        <motion.h2
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: itemEase }}
+          className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#CFA151] tracking-wide"
+        >
+          Building Schools. Creating Futures.
+        </motion.h2>
+
+        {/* Description */}
+        <motion.p
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.55, ease: itemEase }}
+          className="text-[#FAF7F2]/80 text-xs sm:text-sm md:text-base leading-relaxed max-w-xl font-light"
+        >
+          Yemisgana is a dedicated charity organization bound by passion and commitment to uplift the educational ecosystem in the Gurage Zone, building schools and unlocking potential in thousands of young lives through community-driven action.
+        </motion.p>
+
+        {/* CTA Button */}
+        <motion.button
+          onClick={triggerDonate}
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7, ease: itemEase }}
+          className="group flex items-center gap-2 pl-6 pr-2 py-2 bg-[#FAF7F2] text-[#163327] font-medium text-xs sm:text-sm uppercase tracking-widest rounded-full transition-all hover:gap-3 cursor-pointer shadow-lg hover:shadow-black/20"
+        >
+          <span>Support Our Mission</span>
+          <div className="bg-[#163327] rounded-full w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#FAF7F2] transition-transform duration-300 group-hover:scale-110">
+            <ArrowRight size={16} />
+          </div>
+        </motion.button>
+      </div>
+
+      {/* Floating Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.5 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-none"
+      >
+        <span className="text-[9px] tracking-[0.25em] uppercase text-[#FAF7F2]/60">Scroll</span>
+        <div className="w-[1px] h-8 bg-gradient-to-b from-[#FAF7F2]/60 to-transparent" />
+      </motion.div>
     </section>
   );
 }

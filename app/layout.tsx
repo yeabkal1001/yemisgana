@@ -1,30 +1,31 @@
 import type { Metadata } from 'next';
-import { Barlow, DM_Serif_Display } from 'next/font/google';
+import { Almarai, Instrument_Serif } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { Nav } from '@/components/nav';
+import { DonateModal } from '@/components/ui/donate-modal';
 import './globals.css';
 
-const barlow = Barlow({
+const almarai = Almarai({
   subsets: ['latin'],
-  variable: '--font-barlow',
-  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-almarai',
+  weight: ['300', '400', '700', '800'],
   display: 'swap',
 });
 
-const dmSerifDisplay = DM_Serif_Display({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-dm-serif',
-  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
+  style: ['italic'],
   weight: '400',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Yemsigana Charity Organization — Building Schools in the Gurage Zone',
+  title: 'Yemisgana Charity Organization — Building Schools in the Gurage Zone',
   description:
     'Yemisgana Charity Organization builds and renovates schools in the Gurage Zone of Ethiopia, giving 7,000+ children access to safe, modern learning environments.',
   openGraph: {
-    title: 'Yemsigana Charity Organization',
+    title: 'Yemisgana Charity Organization',
     description: 'Building schools and brighter futures for children in the Gurage Zone of Ethiopia.',
     type: 'website',
   },
@@ -41,17 +42,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${barlow.variable} ${dmSerifDisplay.variable} bg-white`} data-theme="light" suppressHydrationWarning>
-      <body className="antialiased bg-white" suppressHydrationWarning>
+    <html lang="en" className={`${almarai.variable} ${instrumentSerif.variable} bg-[#FAF7F2]`} data-theme="light" suppressHydrationWarning>
+      <body className="antialiased bg-[#FAF7F2] text-[#1A1A1A]" suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                // Initialize theme before first paint
+                // Initialize theme before first paint - default to light
                 function initTheme() {
                   const stored = localStorage.getItem('theme');
-                  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  const theme = stored || (prefersDark ? 'dark' : 'light');
+                  const theme = stored || 'light';
                   document.documentElement.setAttribute('data-theme', theme);
                 }
                 initTheme();
@@ -89,6 +89,7 @@ export default function RootLayout({
         />
         <div className="noise-overlay" />
         <Nav />
+        <DonateModal />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -1,118 +1,118 @@
 "use client";
 
-import { motion } from 'framer-motion';
-import { Users, Zap, Handshake, CheckCircle } from 'lucide-react';
+import { motion } from "framer-motion";
+import { Users, Zap, Handshake } from "lucide-react";
+import { SpotlightCard } from "@/components/ui/react-bits/spotlight-card";
 
 const pillars = [
   {
     icon: Users,
-    title: 'Community-First',
-    desc: 'We work hand-in-hand with local leaders, parents, teachers—ensuring every project reflects authentic community needs and vision.',
-    number: '01',
-    color: 'from-blue-500 to-cyan-500',
+    title: "Community‑First",
+    desc: "We work hand-in-hand with local leaders, parents, and teachers — ensuring every project reflects authentic community needs and vision.",
+    number: "01",
+    spotlight: "rgba(181, 108, 77, 0.04)",
   },
   {
     icon: Zap,
-    title: 'Sustainable Design',
-    desc: 'Our construction methods focus on durability, local resources, and environmental responsibility—built to serve generations.',
-    number: '02',
-    color: 'from-emerald-500 to-teal-500',
+    title: "Sustainable Design",
+    desc: "Our construction methods prioritise durability, local resources, and environmental responsibility — built to serve generations.",
+    number: "02",
+    spotlight: "rgba(22, 51, 39, 0.04)",
   },
   {
     icon: Handshake,
-    title: 'Strategic Partnerships',
-    desc: 'Collaborating with government, NGOs, and sponsors to build networks that amplify impact and ensure long-term success.',
-    number: '03',
-    color: 'from-gold to-orange-500',
+    title: "Strategic Partnerships",
+    desc: "Collaborating with government, NGOs, and sponsors to build networks that amplify impact and ensure long-term success.",
+    number: "03",
+    spotlight: "rgba(207, 161, 81, 0.04)",
   },
 ];
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-  },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6 },
-  },
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] as const } },
 };
 
 export function Approach() {
   return (
-    <section id="approach" className="section bg-white relative overflow-hidden">
-      {/* Background accent - minimal */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent opacity-2 blur-3xl pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section
+      id="approach"
+      className="relative overflow-hidden py-24 md:py-32 bg-[#FAF7F2] w-full flex flex-col items-center animate-fade-in"
+    >
+      <div className="w-full max-w-6xl px-4 sm:px-6 md:px-8 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-16 md:mb-24 max-w-3xl"
+          transition={{ duration: 0.65 }}
+          viewport={{ once: true, margin: "-80px" }}
+          className="mb-20 max-w-3xl"
         >
-          <motion.div className="flex items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary" />
+          <div
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 border border-[#163327]/10"
+            style={{
+              background: "rgba(22, 51, 39, 0.04)",
+            }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#163327] animate-pulse" />
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#163327]">
               Our Approach
             </span>
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
-            Three Core <span className="text-accent">Pillars</span>
+          </div>
+
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-[#163327]">
+            Three Core <span className="italic text-[#B56C4D]">Pillars</span>
           </h2>
-          <p className="text-base md:text-lg text-secondary leading-relaxed max-w-2xl">
-            Three core pillars guide every decision and action we take to ensure meaningful, lasting transformation in every community we serve.
+          <p className="text-sm sm:text-base md:text-lg leading-relaxed text-gray-500 font-light">
+            Every decision we take is guided by three unshakeable principles — ensuring meaningful, lasting transformation in every community we serve.
           </p>
         </motion.div>
 
-        {/* Pillars */}
+        {/* Pillars Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: "-80px" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {pillars.map((pillar, idx) => {
+          {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <motion.div
-                key={pillar.title}
-                variants={itemVariants}
-                className="group relative"
-              >
-                <div className="relative bg-white rounded-2xl p-8 border border-light-gray hover:border-accent transition-all duration-300 h-full flex flex-col overflow-hidden shadow-md hover:shadow-xl hover:translate-y-[-6px]">
-                  {/* Accent top bar */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
-
-                  {/* Number Badge - Large and Bold */}
-                  <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center text-4xl font-black text-accent">
+              <motion.div key={pillar.title} variants={itemVariants} className="h-full">
+                <SpotlightCard
+                  spotlightColor={pillar.spotlight}
+                  className="group relative flex flex-col h-full border border-[#163327]/5 bg-white p-8 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#163327]/10 shadow-sm hover:shadow-md"
+                >
+                  {/* Giant number watermark */}
+                  <span className="absolute -top-3 -right-2 text-8xl font-black font-sans pointer-events-none select-none transition-opacity duration-300 opacity-[0.04] group-hover:opacity-[0.08] text-[#163327]">
                     {pillar.number}
+                  </span>
+
+                  {/* Icon */}
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform mb-6"
+                    style={{ background: "rgba(22, 51, 39, 0.05)" }}
+                  >
+                    <Icon size={20} className="text-[#163327]" />
                   </div>
 
-                  {/* Icon - Lime Green Circle */}
-                  <div className="w-14 h-14 rounded-full bg-accent text-text-primary p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center">
-                    <Icon size={24} className="w-full h-full" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl font-bold text-text-primary mb-3 relative z-10">
+                  <h3 className="text-lg font-bold uppercase tracking-tight text-[#163327] mb-3">
                     {pillar.title}
                   </h3>
 
-                  {/* Description */}
-                  <p className="text-text-secondary leading-relaxed flex-grow relative z-10 text-base">
+                  <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-light flex-grow">
                     {pillar.desc}
                   </p>
-                </div>
+
+                  {/* Bottom accent bar */}
+                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl bg-[#B56C4D]" />
+                </SpotlightCard>
               </motion.div>
             );
           })}
