@@ -1,25 +1,25 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Users, Leaf, Handshake } from 'lucide-react';
+import { Lightbulb, Wrench, TrendingUp } from 'lucide-react';
 
 const pillars = [
   {
-    icon: Users,
-    title: 'Community-First',
-    desc: 'Working hand-in-hand with local leaders, parents, and teachers.',
+    icon: Lightbulb,
+    title: 'Design & Plan',
+    desc: 'Community assessments and stakeholder engagement to design culturally-appropriate schools.',
     number: '01',
   },
   {
-    icon: Leaf,
-    title: 'Sustainable Design',
-    desc: 'Durable construction using local resources and environmental responsibility.',
+    icon: Wrench,
+    title: 'Build & Equip',
+    desc: 'Quality construction with modern facilities, technology, and complete educational infrastructure.',
     number: '02',
   },
   {
-    icon: Handshake,
-    title: 'Strategic Partnerships',
-    desc: 'Collaborating with government, NGOs, and sponsors for amplified impact.',
+    icon: TrendingUp,
+    title: 'Train & Sustain',
+    desc: 'Ongoing teacher training and community support for long-term educational excellence.',
     number: '03',
   },
 ];
@@ -43,52 +43,73 @@ const itemVariants = {
 
 export function Approach() {
   return (
-    <section id="approach" className="section bg-white">
+    <section id="approach" className="section bg-gradient-to-b from-slate-50 to-white">
       <div className="section-container">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-20 text-center"
+          className="text-center max-w-3xl mx-auto mb-20"
         >
+          <div className="badge bg-purple-100 text-purple-900 inline-flex justify-center mb-6">
+            <Wrench size={18} />
+            <span>Our Methodology</span>
+          </div>
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-slate-900">
-            Our <span className="text-gradient">Approach</span>
+            Our Three-Pillar<br />
+            <span className="text-gradient">Approach</span>
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            We transform education through community-driven, sustainable, and strategic solutions
+          <p className="text-lg text-slate-600 leading-relaxed">
+            We follow a proven, integrated methodology combining strategic planning, quality construction, and sustained capacity building for lasting impact.
           </p>
         </motion.div>
 
+        {/* Pillars */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16"
         >
-          {pillars.map((pillar) => {
+          {pillars.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
-              <motion.div
-                key={pillar.title}
-                variants={itemVariants}
-                whileHover={{ y: -4 }}
-                className="group card hover:border-green-500 hover:shadow-xl relative"
-              >
-                <div className="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-3xl font-bold text-green-600 shadow-lg">
-                  {pillar.number}
-                </div>
+              <motion.div key={pillar.title} variants={itemVariants}>
+                <div className="relative">
+                  {/* Number Badge */}
+                  <div className="absolute -top-6 -left-6 w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                    {pillar.number}
+                  </div>
 
-                <div className="w-12 h-12 rounded-lg bg-green-100 p-2 mb-6 group-hover:scale-110 transition-transform flex items-center justify-center">
-                  <Icon size={24} className="text-green-600" />
+                  {/* Card */}
+                  <div className="bg-white rounded-2xl p-8 border border-slate-200 hover:border-green-500/30 hover:shadow-xl transition-all duration-300 pt-12">
+                    <div className="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                      <Icon size={28} className="text-green-600" />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-slate-900 mb-4">{pillar.title}</h3>
+                    <p className="text-slate-600 leading-relaxed">{pillar.desc}</p>
+                  </div>
                 </div>
-
-                <h3 className="text-2xl font-bold text-slate-900 mb-3 pr-12">{pillar.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{pillar.desc}</p>
               </motion.div>
             );
           })}
+        </motion.div>
+
+        {/* Process Description */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={{ once: true }}
+          className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-8 md:p-12 border border-green-200/50"
+        >
+          <h3 className="text-2xl font-semibold text-slate-900 mb-4">Why This Works</h3>
+          <p className="text-slate-600 text-lg leading-relaxed">
+            By combining strategic community-centered design, quality construction with modern facilities, and sustained teacher training, we create schools that endure and communities that thrive. This integrated methodology has enabled us to build 25+ schools with a 98% completion success rate.
+          </p>
         </motion.div>
       </div>
     </section>

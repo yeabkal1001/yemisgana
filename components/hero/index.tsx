@@ -35,94 +35,111 @@ const imageVariants = {
 
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden pt-24 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-slate-50 to-white">
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-0 w-96 h-96 rounded-full blur-3xl opacity-5 bg-gradient-to-br from-green-500 to-emerald-500 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-5 bg-gradient-to-br from-emerald-500 to-green-500 pointer-events-none" />
+    <section className="relative w-full overflow-hidden pt-0 pb-0">
+      {/* Full-height hero with background image */}
+      <div className="relative h-screen max-h-[900px] w-full flex items-center">
+        <Image
+          src="/images/hero-education.png"
+          alt="Students learning in modern classroom"
+          fill
+          className="object-cover"
+          priority
+        />
+        
+        {/* Dark overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-900/40" />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Content */}
+        {/* Content positioned on the left */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 w-full">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col gap-8"
+            className="max-w-2xl py-20"
           >
             {/* Badge */}
-            <motion.div variants={itemVariants}>
-              <div className="badge inline-flex">
-                <Sparkles size={18} className="text-green-600" />
-                <span>Transforming Education Across Ethiopia</span>
+            <motion.div variants={itemVariants} className="mb-8">
+              <div className="badge bg-green-100 text-green-900 inline-flex">
+                <Sparkles size={16} />
+                <span>Transforming Education in Ethiopia</span>
               </div>
             </motion.div>
 
-            {/* Heading */}
-            <motion.div variants={itemVariants}>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-slate-900">
-                Building <span className="text-gradient">Schools</span>,
-                <br />
-                Unlocking <span className="text-gradient">Futures</span>
-              </h1>
-            </motion.div>
+            {/* Main Headline */}
+            <motion.h1
+              variants={itemVariants}
+              className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-white mb-6"
+            >
+              Building<br />
+              Schools,<br />
+              Changing<br />
+              <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">Futures</span>
+            </motion.h1>
 
             {/* Description */}
-            <motion.p variants={itemVariants} className="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
-              We construct safe, modern educational facilities across Ethiopia's Gurage Zone. 25+ schools built, 7,000+ students reached, entire communities transformed through access to quality education.
+            <motion.p
+              variants={itemVariants}
+              className="text-lg md:text-xl text-white/90 mb-8 max-w-xl leading-relaxed"
+            >
+              We construct safe, modern schools across Ethiopia&apos;s Gurage Zone, providing quality education to thousands of students and empowering entire communities through opportunity.
             </motion.p>
 
             {/* CTA Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button className="btn-primary inline-flex items-center gap-2 group">
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row gap-4 mb-12"
+            >
+              <motion.a
+                href="#get-involved"
+                className="px-8 py-4 rounded-lg font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 inline-flex items-center gap-2 group shadow-lg hover:shadow-xl transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
                 Get Involved Now
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="btn-secondary inline-flex items-center gap-2">
-                Learn Our Story
-              </button>
+              </motion.a>
+              <motion.a
+                href="#about"
+                className="px-8 py-4 rounded-lg font-semibold text-white bg-white/20 hover:bg-white/30 border border-white/30 backdrop-blur-sm inline-flex items-center gap-2 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+              >
+                Our Story
+              </motion.a>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div variants={itemVariants} className="flex gap-8 pt-8 border-t border-slate-200">
+            {/* Stats Row */}
+            <motion.div
+              variants={itemVariants}
+              className="flex gap-8 md:gap-12 pt-8 border-t border-white/20"
+            >
               {[
                 { number: '25+', label: 'Schools Built' },
-                { number: '7k+', label: 'Students Reached' },
-                { number: '500+', label: 'Teachers Trained' },
+                { number: '7K+', label: 'Students' },
+                { number: '500+', label: 'Teachers' },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-2xl font-bold text-green-600">{stat.number}</p>
-                  <p className="text-sm text-slate-600 mt-1">{stat.label}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-white">{stat.number}</p>
+                  <p className="text-sm text-white/70 mt-1">{stat.label}</p>
                 </div>
               ))}
             </motion.div>
           </motion.div>
-
-          {/* Image */}
-          <motion.div
-            variants={imageVariants}
-            className="relative h-96 md:h-full lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl"
-          >
-            <Image
-              src="/images/hero-bg.png"
-              alt="School building in Ethiopia"
-              fill
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent" />
-
-            {/* Floating card */}
-            <motion.div
-              className="absolute bottom-6 left-6 bg-white rounded-2xl px-6 py-4 shadow-xl"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            >
-              <p className="text-sm font-semibold text-slate-900">Our Impact</p>
-              <p className="text-xs text-slate-600 mt-1">Changing lives, one school at a time</p>
-            </motion.div>
-          </motion.div>
         </div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+      >
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-sm text-white/60 font-medium">Scroll to explore</span>
+          <svg className="w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </motion.div>
     </section>
   );
 }

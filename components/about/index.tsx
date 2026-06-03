@@ -37,7 +37,7 @@ const itemVariants = {
 
 export function About() {
   return (
-    <section id="about" className="section bg-white">
+    <section id="about" className="section bg-slate-50">
       <div className="section-container">
         {/* Section Header */}
         <motion.div
@@ -45,62 +45,83 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-20"
+          className="mb-20 text-center max-w-3xl mx-auto"
         >
-          <div className="badge inline-flex mb-6">
+          <div className="badge inline-flex mb-6 justify-center">
             <Award size={18} className="text-green-600" />
-            <span>Our Story</span>
+            <span>Our Journey</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-slate-900">
-            A Journey of <span className="text-gradient">Impact</span>
+            Building Schools,<br />
+            <span className="text-gradient">Transforming Communities</span>
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-            From a bold vision to transform education in rural Ethiopia, Yemisgana has grown into a beacon of hope, building not just schools but futures and opportunities for thousands of young lives.
+          <p className="text-lg text-slate-600 leading-relaxed">
+            From a bold vision to transform education in rural Ethiopia, Yemisgana has grown into a beacon of hope. We&apos;ve built 25+ schools, reaching 7,000+ students and creating lasting opportunities for entire communities.
           </p>
         </motion.div>
 
-        {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-20">
+        {/* Timeline + Image Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
           {/* Timeline */}
           <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            {timeline.map((item) => (
-              <motion.div key={item.year} variants={itemVariants} className="relative pl-8 pb-8 last:pb-0">
-                <div className="absolute left-0 top-0 w-4 h-4 rounded-full border-2 border-green-600 bg-green-500" />
-                <div className="absolute left-2 top-4 bottom-0 w-0.5 bg-slate-200" />
+            {timeline.map((item, idx) => (
+              <motion.div key={item.year} variants={itemVariants} className="relative pl-10 pb-12 last:pb-0">
+                <div className="absolute left-0 top-2 w-5 h-5 rounded-full border-3 border-green-600 bg-white" />
+                {idx < timeline.length - 1 && (
+                  <div className="absolute left-2 top-10 bottom-0 w-1 bg-gradient-to-b from-green-600 to-transparent" />
+                )}
                 <p className="text-2xl font-bold text-green-600">{item.year}</p>
-                <p className="text-lg font-semibold text-slate-900">{item.milestone}</p>
-                <p className="text-slate-600 mt-1">{item.description}</p>
+                <p className="text-xl font-semibold text-slate-900 mt-2">{item.milestone}</p>
+                <p className="text-slate-600 mt-2 leading-relaxed">{item.description}</p>
               </motion.div>
             ))}
           </motion.div>
 
-          {/* Image */}
+          {/* Image Grid */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="relative h-96 md:h-full min-h-[450px] rounded-3xl overflow-hidden shadow-2xl"
+            className="grid grid-cols-2 gap-4"
           >
-            <Image
-              src="/images/hero-bg.png"
-              alt="Our journey"
-              fill
-              className="object-cover hover:scale-110 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent" />
+            <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg col-span-1 row-span-2">
+              <Image
+                src="/images/school-building.png"
+                alt="School building"
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div className="relative h-32 rounded-2xl overflow-hidden shadow-lg">
+              <Image
+                src="/images/teacher-students.png"
+                alt="Teacher with students"
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div className="relative h-32 rounded-2xl overflow-hidden shadow-lg">
+              <Image
+                src="/images/impact-students.png"
+                alt="Happy students"
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-500"
+              />
+            </div>
           </motion.div>
         </div>
 
-        {/* Values */}
+        {/* Values Section */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          className="pt-12 border-t border-slate-200"
         >
-          <h3 className="text-3xl font-serif font-bold mb-12 text-slate-900">
-            Our Core <span className="text-gradient">Values</span>
+          <h3 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-slate-900 text-center">
+            Core <span className="text-gradient">Values</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value) => {
@@ -109,14 +130,14 @@ export function About() {
                 <motion.div
                   key={value.title}
                   variants={itemVariants}
-                  className="card group hover:border-green-500"
+                  whileHover={{ y: -8 }}
+                  className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg border border-slate-100 transition-all duration-300"
                 >
-                  <Icon
-                    size={32}
-                    className="mb-4 text-green-600 transition-transform group-hover:scale-110"
-                  />
+                  <div className="bg-green-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <Icon size={24} className="text-green-600" />
+                  </div>
                   <h4 className="text-lg font-semibold text-slate-900 mb-2">{value.title}</h4>
-                  <p className="text-slate-600">{value.desc}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{value.desc}</p>
                 </motion.div>
               );
             })}
