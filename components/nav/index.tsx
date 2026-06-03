@@ -72,13 +72,13 @@ export function Nav() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6 }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-xl ${
           scrolled
-            ? "bg-white shadow-md border-b border-light-gray"
+            ? "bg-white/80 shadow-xl border-b border-blue-100/40"
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           {/* Logo */}
           <motion.a
             href="#"
@@ -86,7 +86,7 @@ export function Nav() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <div className="w-9 h-9 rounded-md overflow-hidden bg-accent flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br from-emerald-600 to-blue-600 flex items-center justify-center shadow-lg">
               <Image
                 src="/images/logo.png"
                 alt="Yemisgana"
@@ -113,15 +113,15 @@ export function Nav() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.05, duration: 0.3 }}
-                  className={`text-xs font-medium uppercase letter-spacing transition-colors duration-200 relative ${
+                  className={`text-xs font-semibold uppercase letter-spacing transition-colors duration-200 relative ${
                     isActive
-                      ? "text-accent"
-                      : "text-text-tertiary hover:text-text-primary"
+                      ? "text-emerald-600"
+                      : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
                   {link.label}
                   <motion.div
-                    className="absolute bottom-[-8px] left-0 h-0.5 bg-accent"
+                    className="absolute bottom-[-8px] left-0 h-1 bg-gradient-to-r from-emerald-600 to-blue-600 rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: isActive ? "100%" : "0%" }}
                     transition={{ duration: 0.3 }}
@@ -135,11 +135,11 @@ export function Nav() {
           <div className="flex items-center gap-3">
             <motion.a
               href="#get-involved"
-              className="hidden sm:block btn btn-primary text-xs"
+              className="hidden sm:block px-5 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 text-white text-xs font-semibold hover:shadow-lg hover:shadow-emerald-500/30 transition-all"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Contact Us
+              Get Involved
             </motion.a>
 
             {/* Theme Toggle */}
@@ -174,12 +174,12 @@ export function Nav() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 400 }}
             transition={{ type: "spring", damping: 25, stiffness: 120 }}
-            className="fixed inset-y-0 right-0 w-full max-w-sm z-50 bg-white shadow-lg"
+            className="fixed inset-y-0 right-0 w-full max-w-sm z-50 bg-white/95 backdrop-blur-xl shadow-2xl"
           >
             {/* Menu Header */}
             <div className="p-5 border-b border-beige flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-600 to-blue-600 flex items-center justify-center">
                   <Image
                     src="/images/logo.png"
                     alt="Yemisgana"
@@ -213,7 +213,7 @@ export function Nav() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.06, type: "spring", damping: 20 }}
-                  className="block px-4 py-3 rounded-md text-sm font-medium text-taupe hover:bg-beige hover:text-primary transition-colors uppercase"
+                  className="block px-4 py-3 rounded-lg text-sm font-medium text-text-secondary hover:bg-blue-50 hover:text-emerald-600 transition-colors uppercase"
                 >
                   {link.label}
                 </motion.a>
@@ -221,15 +221,15 @@ export function Nav() {
             </nav>
 
             {/* Mobile CTA */}
-            <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-beige bg-white">
+            <div className="absolute bottom-0 left-0 right-0 p-5 border-t border-blue-100/40 bg-white/50 backdrop-blur-xl">
               <motion.a
                 href="#get-involved"
                 onClick={() => setMenuOpen(false)}
-                className="btn btn-primary w-full flex items-center justify-center text-xs"
+                className="w-full flex items-center justify-center px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg text-xs"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Support Us
+                Get Involved
               </motion.a>
             </div>
           </motion.div>

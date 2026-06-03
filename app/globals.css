@@ -6,62 +6,65 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   AWARD-WINNING DESIGN SYSTEM - Yemisgana Charity
-   Modern, Minimal, Sophisticated, Timeless
+   MODERN PREMIUM DESIGN SYSTEM - Yemisgana Charity
+   Sophisticated, Contemporary, Elevated, Future-Forward
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* WARM & MODERN COLOR PALETTE - Professional + Energetic */
+  /* PREMIUM COLOR PALETTE - Modern & Sophisticated */
   --color-white: #ffffff;
-  --color-off-white: #faf8f6;
-  --color-light-gray: #e8e6e1;
-  --color-gray: #9d9490;
+  --color-off-white: #f9f7f4;
+  --color-light-gray: #ede8e2;
+  --color-gray: #b8aaa0;
   --color-dark-gray: #5a5550;
-  --color-dark: #1a1a1a;
+  --color-dark: #0a0a0a;
 
-  /* Primary: Warm Brown/Taupe */
-  --color-primary: #8b7d73;
-  --color-primary-light: #a89f97;
-  --color-primary-lighter: #c4bbb3;
+  /* Primary: Deep Slate Blue */
+  --color-primary: #1e3a5f;
+  --color-primary-light: #2d5580;
+  --color-primary-lighter: #3d6fa8;
 
-  /* Accent: Bright Lime Green */
-  --color-accent: #b3e600;
-  --color-accent-light: #d1f542;
-  --color-accent-dark: #8fb900;
+  /* Accent: Vibrant Emerald */
+  --color-accent: #10b981;
+  --color-accent-light: #34d399;
+  --color-accent-dark: #059669;
 
-  /* Secondary: Deep Navy */
-  --color-secondary: #1a3d3d;
-  --color-secondary-light: #2d5a5a;
+  /* Secondary: Ocean Blue */
+  --color-secondary: #0369a1;
+  --color-secondary-light: #0ea5e9;
 
   /* Semantic Colors */
-  --color-success: #b3e600;
-  --color-warning: #f4a460;
-  --color-danger: #e74c3c;
-  --color-info: #b3e600;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #0ea5e9;
 
   /* Text Colors */
-  --color-text-primary: #1a1a1a;
-  --color-text-secondary: #5a5550;
+  --color-text-primary: #0a0a0a;
+  --color-text-secondary: #4b5563;
   --color-text-tertiary: #8b8680;
   --color-text-light: #b0ada8;
   --color-text-white: #ffffff;
 
   /* Backgrounds */
-  --color-bg-primary: #faf8f6;
-  --color-bg-secondary: #f5f3f0;
-  --color-bg-tertiary: #ede8e3;
-  --color-bg-warm: #e8dcc4;
-  --color-bg-dark: #2a2a2a;
+  --color-bg-primary: #f9f7f4;
+  --color-bg-secondary: #f0ede7;
+  --color-bg-tertiary: #e5e0d9;
+  --color-bg-warm: #eae3d7;
+  --color-bg-dark: #0a0a0a;
 
-  /* Gradients */
-  --gradient-warm: linear-gradient(135deg, #8b7d73 0%, #a89f97 100%);
-  --gradient-overlay: linear-gradient(to bottom, rgba(139, 125, 115, 0.6), rgba(139, 125, 115, 0.8));
+  /* Gradients - Premium */
+  --gradient-premium: linear-gradient(135deg, #1e3a5f 0%, #10b981 100%);
+  --gradient-warm: linear-gradient(135deg, #1e3a5f 0%, #0369a1 100%);
+  --gradient-overlay: linear-gradient(to bottom, rgba(30, 58, 95, 0.7), rgba(30, 58, 95, 0.9));
+  --gradient-light: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(3, 105, 161, 0.1) 100%);
 
-  /* Shadows */
+  /* Shadows - Enhanced */
   --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.08);
-  --shadow-md: 0 8px 20px rgba(26, 26, 26, 0.12);
-  --shadow-lg: 0 16px 40px rgba(26, 26, 26, 0.15);
-  --shadow-xl: 0 24px 56px rgba(26, 26, 26, 0.2);
+  --shadow-md: 0 8px 24px rgba(30, 58, 95, 0.12);
+  --shadow-lg: 0 16px 40px rgba(30, 58, 95, 0.15);
+  --shadow-xl: 0 24px 56px rgba(30, 58, 95, 0.2);
+  --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.15);
 
   /* Animations */
   --duration-fast: 0.2s;

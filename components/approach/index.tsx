@@ -46,9 +46,10 @@ const itemVariants = {
 
 export function Approach() {
   return (
-    <section id="approach" className="section bg-white relative overflow-hidden">
-      {/* Background accent - minimal */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent opacity-2 blur-3xl pointer-events-none" />
+    <section id="approach" className="section bg-gradient-to-br from-white via-blue-50/40 to-emerald-50/40 relative overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
@@ -60,13 +61,13 @@ export function Approach() {
           className="mb-16 md:mb-24 max-w-3xl"
         >
           <motion.div className="flex items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-blue-100 border border-blue-200 text-blue-900 font-bold text-sm">
+              <span className="w-2 h-2 rounded-full bg-blue-600" />
               Our Approach
             </span>
           </motion.div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
-            Three Core <span className="text-accent">Pillars</span>
+            Three Core <span className="text-emerald-600">Pillars</span>
           </h2>
           <p className="text-base md:text-lg text-secondary leading-relaxed max-w-2xl">
             Three core pillars guide every decision and action we take to ensure meaningful, lasting transformation in every community we serve.
@@ -89,18 +90,18 @@ export function Approach() {
                 variants={itemVariants}
                 className="group relative"
               >
-                <div className="relative bg-white rounded-2xl p-8 border border-light-gray hover:border-accent transition-all duration-300 h-full flex flex-col overflow-hidden shadow-md hover:shadow-xl hover:translate-y-[-6px]">
-                  {/* Accent top bar */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
+                <div className="relative bg-gradient-to-br from-white to-emerald-50/30 rounded-2xl p-8 border border-emerald-100/50 hover:border-emerald-400/50 transition-all duration-300 h-full flex flex-col overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 hover:scale-105">
+                  {/* Gradient accent top bar */}
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-blue-600" />
 
-                  {/* Number Badge - Large and Bold */}
-                  <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center text-4xl font-black text-accent">
+                  {/* Number Badge - Modern Gradient */}
+                  <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-gradient-to-br from-emerald-100 to-blue-100 border-2 border-emerald-200/50 flex items-center justify-center text-4xl font-black text-emerald-600 shadow-lg">
                     {pillar.number}
                   </div>
 
-                  {/* Icon - Lime Green Circle */}
-                  <div className="w-14 h-14 rounded-full bg-accent text-text-primary p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center">
-                    <Icon size={24} className="w-full h-full" />
+                  {/* Icon - Modern gradient background */}
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-100 to-blue-100 p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center shadow-md">
+                    <Icon size={24} className="text-emerald-600 w-full h-full" />
                   </div>
 
                   {/* Title */}

@@ -57,9 +57,10 @@ const itemVariants = {
 
 export function WhatWeDo() {
   return (
-    <section id="what-we-do" className="section bg-white relative overflow-hidden">
-      {/* Background accents - minimal */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary opacity-2 blur-3xl pointer-events-none" />
+    <section id="what-we-do" className="section bg-gradient-to-br from-white via-emerald-50/30 to-blue-50/30 relative overflow-hidden">
+      {/* Animated background gradients */}
+      <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
@@ -71,13 +72,13 @@ export function WhatWeDo() {
           className="text-center mb-16 md:mb-24 max-w-3xl mx-auto"
         >
           <motion.div className="flex items-center justify-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               What We Do
             </span>
           </motion.div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
-            We Champion the Bold to <span className="text-accent">Achieve the Extraordinary</span>
+            Comprehensive <span className="text-emerald-600">Solutions</span>
           </h2>
           <p className="text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
             Comprehensive educational solutions that transform communities through infrastructure, resources, training, and sustainable impact.
@@ -100,18 +101,18 @@ export function WhatWeDo() {
                 variants={itemVariants}
                 className="group relative"
               >
-                {/* Card */}
-                <div className="relative bg-white rounded-2xl p-8 border border-light-gray hover:border-accent transition-all duration-300 h-full flex flex-col overflow-hidden shadow-md hover:shadow-xl hover:translate-y-[-6px]">
-                  {/* Accent top bar */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
+                {/* Card with gradient background */}
+                <div className="relative bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-8 border border-blue-100/50 hover:border-emerald-400/50 transition-all duration-300 h-full flex flex-col overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-emerald-500/10 hover:scale-105">
+                  {/* Gradient top bar */}
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-blue-600" />
 
-                  {/* Icon - Lime Green Circle Background */}
-                  <div className="w-16 h-16 rounded-full bg-accent text-text-primary p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center">
-                    <Icon size={28} className="w-full h-full" />
+                  {/* Icon - Modern gradient background */}
+                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-100 to-blue-100 p-3 mb-6 group-hover:scale-110 transition-transform relative z-10 flex items-center justify-center shadow-md">
+                    <Icon size={28} className="text-emerald-600 w-full h-full" />
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-text-primary mb-3 relative z-10">
+                  <h3 className="text-lg font-bold text-text-primary mb-3 relative z-10">
                     {service.title}
                   </h3>
                   <p className="text-text-secondary text-sm leading-relaxed relative z-10 flex-grow">
@@ -119,7 +120,7 @@ export function WhatWeDo() {
                   </p>
 
                   {/* Arrow */}
-                  <div className="mt-6 flex items-center gap-2 text-accent font-semibold text-sm relative z-10 group-hover:gap-3 transition-all">
+                  <div className="mt-6 flex items-center gap-2 text-emerald-600 font-semibold text-sm relative z-10 group-hover:gap-3 transition-all">
                     <span>Learn more</span>
                     <span className="transition-transform group-hover:translate-x-2">→</span>
                   </div>

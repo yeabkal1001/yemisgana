@@ -34,24 +34,14 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-text-primary dark:bg-bg-primary text-text-primary dark:text-white relative overflow-hidden">
-      {/* Subtle pattern background */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-10"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 2px,
-            rgba(179, 230, 0, 0.02) 2px,
-            rgba(179, 230, 0, 0.02) 4px
-          )`,
-        }}
-      />
+    <footer className="bg-gradient-to-br from-text-primary via-blue-900 to-text-primary text-white relative overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-400 to-blue-400 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-400 to-emerald-400 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Main Footer Content */}
-        <div className="py-16 md:py-20 border-b border-light-gray dark:border-white/10">
+        <div className="py-16 md:py-20 border-b border-white/10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12">
 
             {/* Brand Section */}
@@ -63,7 +53,7 @@ export function Footer() {
               className="lg:col-span-2"
             >
               <div className="flex items-center gap-2.5 mb-4">
-                <div className="w-9 h-9 rounded-md bg-accent flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center">
                   <Image
                     src="/images/logo.png"
                     alt="Yemisgana"
@@ -73,11 +63,11 @@ export function Footer() {
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-text-primary dark:text-white tracking-wider">YEMISGANA</p>
-                  <p className="text-xs text-accent dark:text-accent">Education</p>
+                  <p className="text-sm font-bold text-white tracking-wider">YEMISGANA</p>
+                  <p className="text-xs text-emerald-300">Education</p>
                 </div>
               </div>
-              <p className="text-sm text-text-secondary dark:text-white/70 leading-relaxed mt-4 max-w-xs">
+              <p className="text-sm text-white/70 leading-relaxed mt-4 max-w-xs">
                 Building safe, modern schools in Ethiopia&apos;s Gurage Zone. Every school we build transforms lives and communities.
               </p>
 
@@ -85,7 +75,7 @@ export function Footer() {
               <div className="mt-8 space-y-3">
                 <motion.a
                   href="mailto:info@yemisgana.org"
-                  className="flex items-center gap-3 text-sm text-text-secondary dark:text-white/70 hover:text-accent transition-colors"
+                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
                   whileHover={{ x: 4 }}
                 >
                   <Mail size={16} className="flex-shrink-0" />
@@ -93,7 +83,7 @@ export function Footer() {
                 </motion.a>
                 <motion.a
                   href="tel:+251911223344"
-                  className="flex items-center gap-3 text-sm text-text-secondary dark:text-white/70 hover:text-accent transition-colors"
+                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
                   whileHover={{ x: 4 }}
                 >
                   <Phone size={16} className="flex-shrink-0" />
@@ -101,7 +91,7 @@ export function Footer() {
                 </motion.a>
                 <motion.a
                   href="#"
-                  className="flex items-center gap-3 text-sm text-text-secondary dark:text-white/70 hover:text-accent transition-colors"
+                  className="flex items-center gap-3 text-sm text-white/70 hover:text-emerald-300 transition-colors"
                   whileHover={{ x: 4 }}
                 >
                   <MapPin size={16} className="flex-shrink-0" />
@@ -119,7 +109,7 @@ export function Footer() {
                 transition={{ duration: 0.6, delay: colIdx * 0.1 }}
                 viewport={{ once: true }}
               >
-                <h4 className="text-xs font-bold text-text-primary dark:text-white mb-4 uppercase tracking-widest">
+                <h4 className="text-xs font-bold text-white mb-4 uppercase tracking-widest">
                   {column[0]}
                 </h4>
                 <ul className="space-y-2.5">
@@ -127,7 +117,7 @@ export function Footer() {
                     <li key={link.label}>
                       <motion.a
                         href={link.href}
-                        className="text-sm text-text-secondary dark:text-white/70 hover:text-accent transition-colors"
+                        className="text-sm text-white/70 hover:text-emerald-300 transition-colors"
                         whileHover={{ x: 4 }}
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
@@ -151,7 +141,7 @@ export function Footer() {
         <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Copyright */}
           <motion.p
-            className="text-xs text-text-secondary dark:text-white/60"
+            className="text-xs text-white/60"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
@@ -175,7 +165,7 @@ export function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-9 h-9 rounded-md bg-light-gray dark:bg-white/10 flex items-center justify-center text-text-primary dark:text-white/70 hover:bg-accent hover:text-text-primary dark:hover:text-primary transition-colors"
+                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/70 hover:bg-gradient-to-br hover:from-emerald-500 hover:to-emerald-600 hover:text-white transition-all"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   initial={{ opacity: 0, y: 10 }}

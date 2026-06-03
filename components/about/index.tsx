@@ -37,10 +37,10 @@ const itemVariants = {
 
 export function About() {
   return (
-    <section id="about" className="section bg-white relative overflow-hidden">
-      {/* Background accents - minimal */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-accent opacity-2 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary opacity-2 blur-3xl pointer-events-none" />
+    <section id="about" className="section bg-gradient-to-br from-white via-blue-50/50 to-emerald-50/50 relative overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-15 blur-3xl pointer-events-none animate-pulse" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
@@ -52,15 +52,15 @@ export function About() {
           className="mb-16 md:mb-24 max-w-3xl"
         >
           <motion.div className="flex items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-beige border border-accent/30">
-              <Award size={14} className="text-accent" />
-              <span className="text-xs font-semibold text-primary uppercase">Our Story</span>
+            <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-100 border border-blue-200 backdrop-blur-sm">
+              <Award size={14} className="text-blue-600" />
+              <span className="text-xs font-semibold text-blue-900 uppercase">Our Story</span>
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-primary">
-            A Journey of <span className="accent-text">Impact</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
+            A Journey of <span className="text-emerald-600">Impact</span>
           </h2>
-          <p className="text-base md:text-lg text-secondary leading-relaxed max-w-2xl">
+          <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl">
             From a bold vision to transform education in rural Ethiopia, Yemisgana has grown into a beacon of hope, building not just schools but futures and opportunities for thousands of young lives.
           </p>
         </motion.div>
@@ -75,25 +75,25 @@ export function About() {
             viewport={{ once: true, margin: "-100px" }}
             className="relative h-96 md:h-full min-h-[450px]"
           >
-            <div className="relative h-full rounded-lg overflow-hidden shadow-lg group">
+            <div className="relative h-full rounded-3xl overflow-hidden shadow-2xl group">
               <Image
                 src="/images/hero-bg.png"
                 alt="Our journey"
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/50 via-transparent to-transparent" />
 
-              {/* Stat Badge */}
+              {/* Stat Badge with Glass Effect */}
               <motion.div
-                className="absolute top-6 right-6 bg-white rounded-lg px-5 py-3 shadow-md flex items-center gap-2"
+                className="absolute top-6 right-6 backdrop-blur-xl bg-white/80 rounded-2xl px-5 py-3 shadow-2xl border border-white/30 flex items-center gap-2"
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <Zap className="text-accent" size={18} />
+                <Zap className="text-emerald-600" size={18} />
                 <div>
-                  <p className="text-base font-bold text-primary">6+</p>
-                  <p className="text-xs text-taupe">Years</p>
+                  <p className="text-base font-bold text-text-primary">6+</p>
+                  <p className="text-xs text-text-secondary">Years</p>
                 </div>
               </motion.div>
             </div>
@@ -111,22 +111,22 @@ export function About() {
               <motion.div
                 key={item.year}
                 variants={itemVariants}
-                className="group relative pl-10 pb-6 border-l-2 border-beige hover:border-accent transition-colors"
+                className="group relative pl-10 pb-6 border-l-2 border-blue-200 hover:border-emerald-500 transition-colors"
               >
                 {/* Timeline dot */}
-                <div className="absolute -left-3.5 top-0 w-5 h-5 rounded-full bg-accent shadow-md group-hover:scale-125 transition-transform" />
+                <div className="absolute -left-3.5 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-emerald-500 to-blue-600 shadow-md group-hover:scale-125 transition-transform" />
 
                 {/* Content */}
                 <div className="flex flex-col gap-1">
                   <div className="flex items-baseline gap-3">
-                    <span className="text-2xl font-bold text-accent">
+                    <span className="text-2xl font-bold text-emerald-600">
                       {item.year}
                     </span>
-                    <span className="text-lg font-bold text-primary">
+                    <span className="text-lg font-bold text-text-primary">
                       {item.milestone}
                     </span>
                   </div>
-                  <p className="text-secondary text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -145,37 +145,37 @@ export function About() {
         >
           <motion.h3
             variants={itemVariants}
-            className="text-3xl md:text-4xl font-serif font-bold mb-12 text-primary"
+            className="text-3xl md:text-4xl font-serif font-bold mb-12 text-text-primary"
           >
-            Our Core <span className="accent-text">Values</span>
+            Our Core <span className="text-emerald-600">Values</span>
           </motion.h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, idx) => {
               const Icon = value.icon;
               return (
-                <motion.div
-                  key={value.title}
-                  variants={itemVariants}
-                  className="group card hover-lift"
-                  whileHover={{ scale: 1.02 }}
-                >
-                  {/* Icon Background */}
-                  <div className="w-12 h-12 rounded-lg bg-primary p-3 mb-4 group-hover:scale-110 transition-transform">
-                    <Icon size={22} className="text-white w-full h-full" />
-                  </div>
+              <motion.div
+                key={value.title}
+                variants={itemVariants}
+                className="group relative bg-white rounded-2xl p-6 border border-blue-100/50 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300"
+                whileHover={{ scale: 1.02, y: -4 }}
+              >
+                {/* Gradient accent top */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-t-2xl scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
 
-                  {/* Content */}
-                  <h4 className="text-base font-bold text-primary mb-2">
-                    {value.title}
-                  </h4>
-                  <p className="text-sm text-secondary leading-relaxed">
-                    {value.desc}
-                  </p>
+                {/* Icon Background */}
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-100 to-blue-100 p-2.5 mb-4 group-hover:scale-110 transition-transform flex items-center justify-center">
+                  <Icon size={22} className="text-emerald-600 w-full h-full" />
+                </div>
 
-                  {/* Accent Border */}
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                </motion.div>
+                {/* Content */}
+                <h4 className="text-base font-bold text-text-primary mb-2">
+                  {value.title}
+                </h4>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  {value.desc}
+                </p>
+              </motion.div>
               );
             })}
           </div>

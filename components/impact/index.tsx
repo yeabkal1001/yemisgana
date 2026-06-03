@@ -47,20 +47,10 @@ function CountUp({ target }: { target: number }) {
 
 export function Impact() {
   return (
-    <section id="impact" className="section bg-white dark:bg-bg-primary text-text-primary dark:text-white relative overflow-hidden">
-      {/* Subtle background pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 2px,
-            rgba(179, 230, 0, 0.02) 2px,
-            rgba(179, 230, 0, 0.02) 4px
-          )`,
-        }}
-      />
+    <section id="impact" className="section bg-gradient-to-br from-white via-blue-50/40 to-emerald-50/40 text-text-primary relative overflow-hidden">
+      {/* Animated gradient backgrounds */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
@@ -72,16 +62,16 @@ export function Impact() {
           className="mb-16 md:mb-24 max-w-3xl"
         >
           <motion.div className="flex items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary dark:text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary dark:bg-primary" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               Real Impact
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary dark:text-white">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
             Transforming Lives <br />
-            <span className="text-accent">by the Numbers</span>
+            <span className="text-emerald-600">by the Numbers</span>
           </h2>
-          <p className="text-base md:text-lg text-text-secondary dark:text-white/80 leading-relaxed max-w-2xl">
+          <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl">
             Our impact is measured not just in schools built, but in lives changed, potential unleashed, and futures transformed across Ethiopia&apos;s Gurage Zone.
           </p>
         </motion.div>
@@ -99,26 +89,26 @@ export function Impact() {
                 viewport={{ once: true, margin: '-100px' }}
                 className="relative group"
               >
-                {/* Card */}
-                <div className={`relative bg-white dark:bg-bg-secondary rounded-2xl p-8 border border-light-gray dark:border-bg-tertiary hover:border-accent hover:shadow-lg dark:hover:shadow-lg transition-all duration-300 hover:translate-y-[-4px]`}>
-                  {/* Accent top bar */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-accent rounded-t-2xl" />
+                {/* Card with gradient */}
+                <div className={`relative bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-8 border border-blue-100/50 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 hover:scale-105`}>
+                  {/* Gradient accent top bar */}
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-t-2xl" />
 
-                  {/* Icon - Lime Green Circle */}
-                  <div className={`w-16 h-16 rounded-full bg-accent text-text-primary p-4 mb-6 group-hover:scale-110 transition-transform flex items-center justify-center`}>
-                    <Icon size={24} className="w-full h-full" />
+                  {/* Icon - Modern gradient */}
+                  <div className={`w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-100 to-blue-100 p-4 mb-6 group-hover:scale-110 transition-transform flex items-center justify-center shadow-lg`}>
+                    <Icon size={24} className="text-emerald-600 w-full h-full" />
                   </div>
 
                   {/* Number */}
                   <div className="flex items-baseline gap-1 mb-3">
-                    <span className="text-4xl md:text-5xl font-bold text-accent">
+                    <span className="text-4xl md:text-5xl font-bold text-emerald-600">
                       <CountUp target={stat.number} />
                     </span>
-                    <span className="text-xl font-bold text-accent">+</span>
+                    <span className="text-xl font-bold text-emerald-600">+</span>
                   </div>
 
                   {/* Label */}
-                  <p className="text-sm font-medium text-text-secondary dark:text-gray-300">
+                  <p className="text-sm font-medium text-text-secondary">
                     {stat.label}
                   </p>
                 </div>
@@ -130,23 +120,23 @@ export function Impact() {
         {/* Impact Story with Image */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-20 items-center">
           {/* Left Image */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true, margin: '-100px' }}
-            className="relative h-96 md:h-full min-h-[400px]"
-          >
-            <div className="relative h-full rounded-2xl overflow-hidden shadow-2xl group">
-              <Image
-                src="/images/hero-bg.png"
-                alt="Impact story"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-            </div>
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: true, margin: '-100px' }}
+                className="relative h-96 md:h-full min-h-[400px]"
+              >
+                <div className="relative h-full rounded-3xl overflow-hidden shadow-2xl group">
+                  <Image
+                    src="/images/hero-bg.png"
+                    alt="Impact story"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-900/50 via-transparent to-transparent" />
+                </div>
+              </motion.div>
 
           {/* Right Progress Bars */}
           <motion.div
@@ -162,8 +152,8 @@ export function Impact() {
             viewport={{ once: true, margin: '-100px' }}
             className="flex flex-col gap-8"
           >
-            <h3 className="text-3xl font-serif font-bold text-text-primary dark:text-white">
-              Our <span className="text-accent">Commitment</span>
+            <h3 className="text-3xl font-serif font-bold text-text-primary">
+              Our <span className="text-emerald-600">Commitment</span>
             </h3>
 
             {progressItems.map((item, idx) => (
@@ -175,17 +165,17 @@ export function Impact() {
                 viewport={{ once: true, margin: '-100px' }}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-lg font-semibold text-text-primary dark:text-white">
+                  <label className="text-lg font-semibold text-text-primary">
                     {item.label}
                   </label>
-                  <span className="text-2xl font-bold text-accent">
+                  <span className="text-2xl font-bold text-emerald-600">
                     {item.value}%
                   </span>
                 </div>
                 {/* Progress Bar */}
-                <div className="w-full h-3 bg-light-gray dark:bg-bg-tertiary rounded-full overflow-hidden">
+                <div className="w-full h-3 bg-blue-100 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-accent rounded-full"
+                    className="h-full bg-gradient-to-r from-emerald-500 to-blue-600 rounded-full"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${item.value}%` }}
                     transition={{ duration: 1.5, delay: idx * 0.1 }}
@@ -203,10 +193,10 @@ export function Impact() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: '-100px' }}
-          className="bg-white dark:bg-bg-secondary rounded-2xl p-8 md:p-12 border border-light-gray dark:border-bg-tertiary shadow-lg dark:shadow-lg"
+          className="bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-8 md:p-12 border border-blue-100/50 shadow-lg"
         >
-          <h3 className="text-2xl font-serif font-bold mb-8 text-text-primary dark:text-white">
-            Key <span className="text-accent">Achievements</span>
+          <h3 className="text-2xl font-serif font-bold mb-8 text-text-primary">
+            Key <span className="text-emerald-600">Achievements</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
@@ -223,7 +213,7 @@ export function Impact() {
                 className="flex gap-4"
               >
                 <span className="text-3xl flex-shrink-0">{achievement.emoji}</span>
-                <p className="text-text-secondary dark:text-gray-300 leading-relaxed">
+                <p className="text-text-secondary leading-relaxed">
                   {achievement.text}
                 </p>
               </motion.div>

@@ -52,20 +52,10 @@ const itemVariants = {
 
 export function GetInvolved() {
   return (
-    <section id="get-involved" className="section bg-white dark:bg-bg-primary relative overflow-hidden text-text-primary dark:text-white">
-      {/* Subtle background */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-20"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 2px,
-            rgba(179, 230, 0, 0.02) 2px,
-            rgba(179, 230, 0, 0.02) 4px
-          )`,
-        }}
-      />
+    <section id="get-involved" className="section bg-gradient-to-br from-white via-emerald-50/40 to-blue-50/40 relative overflow-hidden text-text-primary">
+      {/* Animated background */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
@@ -77,16 +67,16 @@ export function GetInvolved() {
           className="text-center mb-16 md:mb-24 max-w-3xl mx-auto"
         >
           <motion.div className="flex items-center justify-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary dark:text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary dark:bg-primary" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               Join Us
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary dark:text-white">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
             Make a Difference <br />
-            <span className="text-accent">Start Today</span>
+            <span className="text-emerald-600">Start Today</span>
           </h2>
-          <p className="text-base md:text-lg text-text-secondary dark:text-white/80 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
             Whether through financial support, volunteer action, or advocacy, there are multiple ways to be part of this transformative journey.
           </p>
         </motion.div>
@@ -107,31 +97,31 @@ export function GetInvolved() {
                 variants={itemVariants}
                 className="group relative"
               >
-                <div className={`relative overflow-hidden rounded-2xl transition-all duration-300 h-full flex flex-col hover:shadow-lg hover:translate-y-[-4px] ${
+                <div className={`relative overflow-hidden rounded-2xl transition-all duration-300 h-full flex flex-col hover:shadow-2xl hover:scale-105 ${
                   action.featured
-                    ? 'bg-accent text-text-primary dark:bg-accent dark:text-primary border border-accent shadow-lg'
-                    : 'bg-white dark:bg-bg-secondary border border-light-gray dark:border-bg-tertiary hover:border-accent'
+                    ? 'bg-gradient-to-br from-emerald-600 to-emerald-700 text-white border border-emerald-500 shadow-xl'
+                    : 'bg-gradient-to-br from-white to-blue-50/30 border border-blue-100/50 hover:border-emerald-400/50'
                 }`}>
                   <div className="p-8 flex flex-col h-full relative z-10">
                     {/* Icon */}
-                    <div className={`w-14 h-14 rounded-full p-3 mb-6 group-hover:scale-110 transition-transform flex-shrink-0 flex items-center justify-center ${
+                    <div className={`w-14 h-14 rounded-xl p-3 mb-6 group-hover:scale-110 transition-transform flex-shrink-0 flex items-center justify-center shadow-lg ${
                       action.featured
-                        ? 'bg-text-primary/20'
-                        : 'bg-accent text-text-primary'
+                        ? 'bg-white/20 backdrop-blur-sm'
+                        : 'bg-gradient-to-br from-emerald-100 to-blue-100'
                     }`}>
-                      <Icon size={26} className={action.featured ? 'text-text-primary dark:text-primary' : 'w-full h-full'} />
+                      <Icon size={26} className={action.featured ? 'text-white w-full h-full' : 'text-emerald-600 w-full h-full'} />
                     </div>
 
                     {/* Content */}
                     <h3 className={`text-2xl font-bold mb-3 flex-shrink-0 ${
-                      action.featured ? 'text-text-primary dark:text-primary' : 'text-text-primary dark:text-white'
+                      action.featured ? 'text-white' : 'text-text-primary'
                     }`}>
                       {action.title}
                     </h3>
                     <p className={`text-sm leading-relaxed flex-grow mb-6 ${
                       action.featured 
-                        ? 'text-text-primary/80 dark:text-primary/80' 
-                        : 'text-text-secondary dark:text-gray-300'
+                        ? 'text-white/90' 
+                        : 'text-text-secondary'
                     }`}>
                       {action.desc}
                     </p>
@@ -141,8 +131,8 @@ export function GetInvolved() {
                       href={action.href}
                       className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-all w-fit ${
                         action.featured
-                          ? 'bg-text-primary dark:bg-primary text-accent hover:opacity-90'
-                          : 'bg-accent text-text-primary dark:text-primary hover:shadow-lg'
+                          ? 'bg-white text-emerald-600 hover:bg-blue-50'
+                          : 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white hover:shadow-lg'
                       }`}
                       whileHover={{ x: 4 }}
                       whileTap={{ scale: 0.95 }}
@@ -163,17 +153,17 @@ export function GetInvolved() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: '-100px' }}
-          className="text-center bg-white dark:bg-bg-secondary rounded-2xl p-12 border border-light-gray dark:border-bg-tertiary shadow-lg"
+          className="text-center bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-12 border border-blue-100/50 shadow-lg"
         >
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-text-primary dark:text-white">
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-text-primary">
             Questions? We&apos;d Love to Connect
           </h3>
-          <p className="text-text-secondary dark:text-gray-300 mb-8 max-w-2xl mx-auto">
+          <p className="text-text-secondary mb-8 max-w-2xl mx-auto">
             Reach out to learn more about our programs, partnership opportunities, or how you can contribute to this mission.
           </p>
           <motion.a
             href="mailto:contact@yemisgana.org"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-text-primary dark:text-primary font-bold hover:shadow-lg transition-all hover:translate-y-[-2px]"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-bold hover:shadow-lg hover:shadow-emerald-500/30 transition-all"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

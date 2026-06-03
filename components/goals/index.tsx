@@ -55,9 +55,10 @@ const itemVariants = {
 
 export function Goals() {
   return (
-    <section id="goals" className="section bg-white relative overflow-hidden">
-      {/* Background elements - minimal */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-accent opacity-2 blur-3xl pointer-events-none" />
+    <section id="goals" className="section bg-gradient-to-br from-white via-emerald-50/40 to-blue-50/40 relative overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-300 to-emerald-300 opacity-10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-emerald-300 to-blue-300 opacity-10 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
@@ -69,13 +70,13 @@ export function Goals() {
           className="text-center mb-16 md:mb-24 max-w-3xl mx-auto"
         >
           <motion.div className="flex items-center justify-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-text-primary font-bold text-sm">
-              <span className="w-2 h-2 rounded-full bg-text-primary" />
+            <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               Our Goals
             </span>
           </motion.div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 text-text-primary">
-            Five Ambitious <span className="text-accent">Goals</span>
+            Five Ambitious <span className="text-emerald-600">Goals</span>
           </h2>
           <p className="text-base md:text-lg text-secondary leading-relaxed max-w-2xl mx-auto">
             Five ambitious goals that guide our mission to transform education and unlock unlimited potential across Ethiopia.
@@ -98,13 +99,13 @@ export function Goals() {
                 variants={itemVariants}
                 className="group"
               >
-                <div className="relative bg-white rounded-xl p-6 border border-light-gray hover:border-accent transition-all duration-300 h-full flex flex-col overflow-hidden shadow-md hover:shadow-lg hover:translate-y-[-4px]">
-                  {/* Accent corner circle */}
-                  <div className="absolute -top-3 -right-3 w-12 h-12 rounded-full bg-accent opacity-90" />
+                <div className="relative bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-6 border border-blue-100/50 hover:border-emerald-400/50 transition-all duration-300 h-full flex flex-col overflow-hidden shadow-md hover:shadow-xl hover:shadow-emerald-500/10 hover:scale-105">
+                  {/* Gradient corner accent */}
+                  <div className="absolute -top-3 -right-3 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-300 to-blue-300 opacity-40 blur-lg" />
 
-                  {/* Icon - Lime Green Circle */}
-                  <div className="w-12 h-12 rounded-full bg-accent text-text-primary p-2.5 mb-4 group-hover:scale-110 transition-transform relative z-10 flex-shrink-0 flex items-center justify-center">
-                    <Icon size={20} className="w-full h-full" />
+                  {/* Icon - Modern gradient */}
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-100 to-blue-100 p-2.5 mb-4 group-hover:scale-110 transition-transform relative z-10 flex-shrink-0 flex items-center justify-center shadow-md">
+                    <Icon size={20} className="text-emerald-600 w-full h-full" />
                   </div>
 
                   {/* Content */}
